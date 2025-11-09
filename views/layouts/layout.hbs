@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{title}}</title>
+    <link rel="icon" href="/public/favicon.ico" sizes="70x70" type="image/ico">
+    <link rel='stylesheet' href='/public/css/css.css' />
+    <script defer src="/public/js/script.js"></script>
+</head>
+
+<body>
+{{#if (nonEmptyObject messages)}}
+    {{>flashmessage this}}
+{{/if}}
+<div id="container">
+    {{#if showHeader}}
+        {{> header}}
+    {{/if}}
+    {{#if showNav}}
+        {{> profileHeader}}
+    {{/if}}
+    <div class="divider"></div>
+    {{>search}}
+    <div class="divider"></div>
+
+    {{#if showThumb}}
+        <div id="card-container">
+            {{#each posts}}
+                {{> card this}}
+            {{/each}}
+        </div>
+    {{/if}}
+    {{{body}}}
+    {{#if showProfileCard}}
+        <div class="divider"></div>
+        <div id="card-container">
+            {{#each userArray}}
+                {{> card_profile this}}
+            {{/each}}
+        </div>
+    {{/if}}
+    {{#if showThumbBottom}}
+        <div class="divider"></div>
+        <div id="card-container">
+            {{#each posts}}
+                {{> card this}}
+            {{/each}}
+        </div>
+    {{/if}}
+
+    {{#if showComments}}
+        <button id="toggle-sort" class="toggle-sort-button">Sort: Newest First</button>
+        {{> comment this}}
+    {{/if}}
+
+    {{>footer}}
+</div>
+</body>
+</html>

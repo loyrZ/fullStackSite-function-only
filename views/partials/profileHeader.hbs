@@ -1,0 +1,41 @@
+<div class="header">
+
+    <h1>{{title}}</h1>
+    <nav class="nav">
+        <ul>
+            <li>
+                <a href="/index" class="nav-items">HOME</a>
+            </li>
+            <li>
+                <a href="/write" class="nav-items">WRITE</a>
+            </li>
+            <li>
+                <a href="/map" class="nav-items">MAP</a>
+            </li>
+            {{#if this.isLogged}}
+                <li>
+                    <a href="/postvideo" class="nav-items">POST</a>
+                </li>
+                <li class="dropdown">
+                    <button class="button-dropdown nav-items">PROFILE2 </button>
+                    <div class="dropdown-menu-items">
+                        <a class="nav-items" href="/users/{{user.userId}}">{{user.username}} TEST</a>
+                        <a class="nav-items" href="#" onclick="document.getElementById('logout-form').submit();">Log out</a>
+
+                        <form id="logout-form" action="/users/logout" method="post" style="display: none;">
+                            <!-- Hidden form to handle logout -->
+                        </form>
+                    </div>
+                </li>
+            {{else}}
+                <li class="dropdown">
+                    <button class="button-dropdown nav-items">ACCOUNT</button>
+                    <div class="dropdown-menu-items">
+                        <a class="nav-items" href="/login">Login</a>
+                        <a class="nav-items" href="/register">Register</a>
+                    </div>
+                </li>
+            {{/if}}
+        </ul>
+    </nav>
+</div>

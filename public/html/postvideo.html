@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post video Page</title>
+    <link rel="stylesheet" href="../css/css.css">
+</head>
+
+<body class="body">
+<div class="header">
+    <h1>POST VIDEO</h1>
+    <nav class="nav">
+        <a href="Index.html">INDEX</a>
+        <a href="login.html">LOGIN</a>
+        <a href="register.html">REGISTER</a>
+        <a href="postvideo.html">POST</a>
+        <a href="viewpost.html">VIEW</a>
+    </nav>
+</div>
+
+<div class="main">
+    <div class="main content">
+        <h2>MAIN PAGE CONTENT</h2>
+        <form action="/submit-login" method="post">
+
+            <label for="title">Title:</label>
+            <input  id="title" name="title" required><br>
+
+            <label for="description">Description :</label>
+            <textarea  id="description" name="description" required></textarea><br>
+
+            <label for="videoFile">Upload Video:</label>
+            <input type="file" id="videoFile" name="videoFile" accept="video/*"><br>
+
+            <input type="checkbox" id="User Policy" required>
+            <label for="User Policy">Check to accept policy for uploading videos</label><br>
+
+            <button type="button">upload</button>
+
+        </form>
+    </div>
+    <a href="Index.html">Home Page</a>
+</div>
+
+
+<div class="footer">
+    <p>FOOTER</p>
+</div>
+
+</body>
+</html>
