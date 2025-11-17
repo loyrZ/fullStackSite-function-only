@@ -1,0 +1,14 @@
+{{!-- views/partials/thoughts.hbs --}}
+{{#if thoughts.length}}
+    <ul class="thought-items">
+        {{#each thoughts}}
+            <li class="thought-card">
+                <h3><a href="/thoughts/{{id}}">{{title}}</a></h3>
+                {{#if description}}<p>{{description}}</p>{{/if}}
+                <small>by {{username}} — {{created_at}}</small>
+            </li>
+        {{/each}}
+    </ul>
+{{else}}
+    <p>No thoughts yet. <a href="/thoughts/new">Write the first one!</a></p>
+{{/if}}

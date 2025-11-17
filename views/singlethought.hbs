@@ -1,0 +1,17 @@
+<div class="thought-page">
+    <h1>{{thought.title}}</h1>
+
+    {{#if thought.description}}
+        <p class="description"><strong>{{thought.description}}</strong></p>
+    {{/if}}
+
+    <div class="content">
+        <p>{{thought.textpost}}</p>
+    </div>
+
+    <footer>
+        <small>Posted by {{thought.username}} on {{thought.created_at}}</small>
+    </footer>
+
+    <a href="/thoughts">← Back to all thoughts</a>
+</div>

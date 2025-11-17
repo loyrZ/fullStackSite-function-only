@@ -1,21 +1,42 @@
 <div class="main-document">
     <div class="content-document">
-        <form action="/posts/posttext" method="POST" class="input-form2" id="post-text">
-
+        <form action="/thoughts" method="POST" class="input-form" id="thought-form">
             <div class="form-container">
-                <div class="form-title">POST TEXT</div>
+                <h2 class="form-title">Create a Thought</h2>
             </div>
 
-            <label for="title" class="form-label">Title:</label>
-            <input type="text" id="title" name="title" placeholder="Title" required><br>
+            <div class="form-group">
+                <label for="title" class="form-label">Title:</label>
+                <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter a title"
+                        required
+                >
+            </div>
 
-            <label for="textpost" class="form-label">Body:</label>
-            <textarea id="textpost" name="textpost" placeholder="Write your post here..." required></textarea><br>
+            <div class="form-group">
+                <label for="description" class="form-label">Short Description (optional):</label>
+                <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Write a brief summary..."
+                ></textarea>
+            </div>
 
-            <button type="submit" class="upload-button">Post</button>
+            <div class="form-group">
+                <label for="textpost" class="form-label">Full Post:</label>
+                <textarea
+                        id="textpost"
+                        name="textpost"
+                        placeholder="Write your full thought here..."
+                        rows="8"
+                        required
+                ></textarea>
+            </div>
 
+            <button type="submit" class="submit-button">Publish</button>
         </form>
     </div>
 </div>
-
-<!-- Add the new CSS for the document style -->

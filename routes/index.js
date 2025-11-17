@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-const {getRecentPosts, getPostById, getPostsByUserId, getAllPosts} = require('../middleware/posts');
+const {getRecentPosts, getPostById, getPostsByUserId, getAllPosts, getAllThoughts, getCommentsByPostId} = require('../middleware/posts');
 
 /* GET home page. */
 router.get('/', getRecentPosts, function(req, res, next) {
@@ -127,6 +127,9 @@ router.get('/post',getRecentPosts,function(req,res,next){
     showThumbBottom:true
   });
 });
+
+
+
 
 router.get('/about',getRecentPosts,function(req,res,next){
   res.render('about',{

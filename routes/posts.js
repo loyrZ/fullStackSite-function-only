@@ -59,44 +59,7 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), makeThumbnail
     }
 });
 
-router.post('/posttext', isLoggedIn, async function (req, res, next) {
-    const userId = req.session.user.userId;
-    const { title, textpost } = req.body;
 
-    // Ensure that both title and textpost are provided
-    if (!title || !textpost) {
-        req.flash("error", "Post must have a title and body.");
-        return req.session.save((err) => {
-            if (err) return next(err);
-            return res.redirect("/post");
-        });
-    }
-
-    try {
-        // Insert the text post into the 'posts' table, leaving the description, video, and thumbnail fields null
-        const [resultObj] = await db.query(
-            `INSERT INTO posts (title, textpost, fk_user_id) 
-            VALUES (?, ?, ?);`,
-            [title, textpost, userId]
-        );
-
-        if (resultObj.affectedRows === 1) {
-            req.flash("success", "Your post has been created.");
-            return req.session.save((err) => {
-                if (err) return next(err);
-                return res.redirect(`/posts/${resultObj.insertId}`);
-            });
-        } else {
-            req.flash("error", "Your post could not be created.");
-            return req.session.save((err) => {
-                if (err) return next(err);
-                return res.redirect('/post');
-            });
-        }
-    } catch (err) {
-        return next(err);
-    }
-});
 
 
 ///posts/:id    {{#each posts}}

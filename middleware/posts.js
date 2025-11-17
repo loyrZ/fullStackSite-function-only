@@ -110,6 +110,22 @@ module.exports = {
             next(err);
         }
     },
+    getAllThoughts: async function (req, res, next) {
+        try {
+            const [thoughts] = await db.query(
+                `SELECT t.id, t.title, t.description, t.created_at, u.username
+                 FROM thoughts t
+                          JOIN users u ON u.id = t.fk_user_id
+                 ORDER BY t.created_at DESC;`
+            );
+
+            // Store results for the next middleware or view
+            res.locals.thoughts = thoughts;
+            next();
+        } catch (err) {
+            next(err);
+        }
+    },
     getAllPosts: async function(req, res, next) {
         try {
             const [posts, _] = await db.query(

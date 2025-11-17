@@ -13,8 +13,8 @@ module.exports = {
     checkUsernameUnique: async function (req, res,next){
         const username = req.body.username;
         var[rows, _] = await db.query(`select * from users where username=?`, [username]);
-        if(rows?.length == 1){
-            errorPrint(`${userId} already exists`);
+        if(rows?.length == 1){INSERT
+            errorPrint(`${username} already exists`);
             return res.redirect('/register');
         }else{
             next();

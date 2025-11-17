@@ -10,11 +10,11 @@ const MySQLStore = require('express-mysql-session')(session);
 const flash = require("express-flash");
 const profileRoutes = require('./routes/profile');
 
-
 const indexRouter = require("./routes");
 const usersRouter = require("./routes/users");
 const postsRouter = require("./routes/posts");
 const commentsRouter = require("./routes/comments");
+const thoughtsRouter = require("./routes/thoughts");
 
 const app = express();
 
@@ -90,6 +90,7 @@ app.use("/", indexRouter); // route middleware from ./routes/index.js
 app.use("/comments",commentsRouter);
 app.use("/users", usersRouter); // route middleware from ./routes/users.js
 app.use('/profile', profileRoutes);
+app.use("/thoughts", thoughtsRouter);
 
 
 
