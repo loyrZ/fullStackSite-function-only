@@ -3,32 +3,38 @@ var router = express.Router();
 const {getRecentPosts, getPostById, getPostsByUserId, getAllPosts, getAllThoughts, getCommentsByPostId} = require('../middleware/posts');
 
 /* GET home page. */
-router.get('/', getRecentPosts, function(req, res, next) {
+router.get('/', getRecentPosts, getAllThoughts, function(req, res, next) {
   res.render('index', {
     title: 'CSC 317 App',
     showNav:true,
     showHeader: false,
     name:"Gets Subroto",
-    showThumb:true
+    showThumb:true,
+    showThoughts: true,
+    thoughts: res.locals.thoughts
+
   });
 });
 
 /** /home */
-router.get('/home', getRecentPosts, function(req, res, next) {
+router.get('/home', getRecentPosts,getAllThoughts, function(req, res, next) {
   res.render('index', {
     title: 'Home',
     showNav:true,
     showHeader: false,
-    showThumb:true
+    showThumb:true,
+    showThoughts: true,
+    thoughts: res.locals.thoughts
 
   });
 });
-router.get('/index',getAllPosts, function(req, res, next) {
+router.get('/index',getAllPosts,getAllThoughts, function(req, res, next) {
   res.render('index', {
     title: 'Home',
     showNav:true,
     showHeader: false,
-    showThumb:true
+    showThumb:true,
+    showThoughts: true,
 
   });
 });
