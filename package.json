@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node_modules/.bin/nodemon ./bin/www",
-    "builddb": "node bin/dbloader",
-    "grade": "npm i && node bin/dbloader  && nodemon ./bin/www"
+    "builddb": "node bin/dbloader.js",
+    "grade": "npm i && node bin/dbloader.js  && nodemon ./bin/www"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

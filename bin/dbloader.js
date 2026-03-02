@@ -37,26 +37,53 @@ async function makeDatabase(connection) {
   }
 }
 
-async function makeUsersTable(connection) {
+async function makeThoughtsTable(connection) {
   const [result, _] = await connection.query(
-    // Users Table SQL Goes here
-    `CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.users (
+      `CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.thoughts (
       id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-      username VARCHAR(64) NOT NULL,
-      email VARCHAR(128) NOT NULL,
-      password VARCHAR(128) NOT NULL,
-      created_at TIMESTAMP NOT NULL DEFAULT current_timestamp,
-      updated_at TIMESTAMP NOT NULL DEFAULT current_timestamp,
+      title VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+      description TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+      textpost LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      fk_user_id INT UNSIGNED NOT NULL,
       PRIMARY KEY (id),
-      UNIQUE INDEX id_UNIQUE (id ASC) VISIBLE,
-      UNIQUE INDEX username_UNIQUE (username ASC) VISIBLE,
-      UNIQUE INDEX email_UNIQUE (email ASC) VISIBLE)
-    ENGINE = InnoDB
-    `
+      INDEX idx_thoughts_user (fk_user_id ASC) VISIBLE,
+      INDEX idx_thoughts_created_at (created_at ASC) VISIBLE,
+      CONSTRAINT fk_thoughts_users
+        FOREIGN KEY (fk_user_id)
+        REFERENCES ${process.env.DB_NAME}.users (id)
+        ON DELETE CASCADE
+    )
+    ENGINE = InnoDB`
   );
 
   if (result && result.warningStatus > 0) {
     const [warningResult, _] = await connection.query("SHOW WARNINGS");
+    displayWarningMessage(warningResult[0]);
+  } else {
+    console.log("Created Thoughts Table!");
+  }
+}
+async function makeUsersTable(connection) {
+  const [result] = await connection.query(
+      `CREATE TABLE IF NOT EXISTS \`${process.env.DB_NAME}\`.\`users\` (
+                                                                         id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                                                                         profilepicture VARCHAR(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+        username VARCHAR(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+        email VARCHAR(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+        display_name VARCHAR(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+        password VARCHAR(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        UNIQUE KEY username_UNIQUE (username),
+        UNIQUE KEY email_UNIQUE (email)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
+  );
+
+  if (result && result.warningStatus > 0) {
+    const [warningResult] = await connection.query("SHOW WARNINGS");
     displayWarningMessage(warningResult[0]);
   } else {
     console.log("Created Users Table!");
@@ -98,7 +125,7 @@ async function makePostsTable(connection) {
 async function makeCommentsTable(connection) {
   const [result, _] = await connection.query(
     // Comments Table SQL Goes here
-    ` 
+    `
     CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.comments (
       id INT UNSIGNED NOT NULL AUTO_INCREMENT,
       text TEXT NOT NULL,
@@ -134,7 +161,7 @@ async function makeCommentsTable(connection) {
 async function makeLikesTable(connection) {
   const [result, _] = await connection.query(
       // likes Table SQL Goes here
-      ` 
+      `
     CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.likes (
       id INT UNSIGNED NOT NULL AUTO_INCREMENT,
       fk_post_id INT UNSIGNED NOT NULL,
@@ -176,6 +203,7 @@ async function makeLikesTable(connection) {
     await makePostsTable(connection); // try to make posts table
     await makeCommentsTable(connection); // try to make comments table
     await makeLikesTable(connection) // try to make likes table
+    await makeThoughtsTable(connection);
     connection.close();
     return;
   } catch (error) {
