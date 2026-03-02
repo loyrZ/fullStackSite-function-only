@@ -32,10 +32,10 @@ module.exports = {
         const userId = req.params.id;
         try {
             const [rows, _] = await db.execute(`
-            SELECT u.id, u.profilepicture, u.username, u.email, u.display_name, u.created_at
-            FROM users u 
-            WHERE u.id = ?;
-        `, [userId]);
+                SELECT u.id, u.profilepicture, u.username, u.email, u.display_name, u.created_at
+                FROM users u 
+                WHERE u.id = ?;
+            `, [userId]);
             const user = rows[0];
             if (!user) {
                 req.flash("error", "User not found.");
@@ -79,11 +79,10 @@ module.exports = {
         try {
             const postId = req.params.id;
             const [commentsRows] = await db.execute(`
-            SELECT c.id, c.text, c.created_at, u.username
-            FROM videoapp.comments c
-            JOIN videoapp.users u ON u.id = c.fk_user_id
-            WHERE c.fk_post_id = ?
-        `, [postId]);
+                SELECT c.id, c.text, c.created_at, u.username
+                    FROM videoapp.comments c
+                    JOIN videoapp.users u ON u.id = c.fk_user_id
+                    WHERE c.fk_post_id = ?`, [postId]);
 
             const comments = commentsRows;
             if (comments.length === 0) {

@@ -57,7 +57,7 @@ app.use(favicon(__dirname + '/public/favicon2.ico'));
 
 app.use(session({
     key:"csid",
-    secret:"csc317-key",
+    secret:"key",
     store: sessionStorage,
     resave: false,
     saveUninitialized: true,
@@ -72,7 +72,7 @@ app.use(flash());
 app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser("csc317-key"));
+app.use(cookieParser("key"));
 app.use(favicon(__dirname + '/public/favicon2.ico'));
 
 app.use(function (req, res, next) {

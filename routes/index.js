@@ -5,10 +5,10 @@ const {getRecentPosts, getPostById, getPostsByUserId, getAllPosts, getAllThought
 /* GET home page. */
 router.get('/', getRecentPosts, getAllThoughts, function(req, res, next) {
   res.render('index', {
-    title: 'CSC 317 App',
+    title: 'Home',
     showNav:true,
     showHeader: false,
-    name:"Gets Subroto",
+    name:"Gates",
     showThumb:true,
     showThoughts: true,
     thoughts: res.locals.thoughts

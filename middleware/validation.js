@@ -1,13 +1,13 @@
 const db = require("../conf/database");
 const {errorPrint} = require("../helpers/debug/debugprinters");
 module.exports = {
-    checkUsername: async function (req, res,next){
+    checkUsername: async function (req, res, next){
         next();
     },
-    checkEmail: async function (req, res,next){
+    checkEmail: async function (req, res, next){
         next();
     },
-    checkPassword: async function (req, res,next){
+    checkPassword: async function (req, res, next){
         next();
     },
     checkUsernameUnique: async function (req, res,next){
