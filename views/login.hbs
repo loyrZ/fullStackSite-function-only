@@ -1,36 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Login Page Document Title</title>
-</head>
+<div class="flex flex-1 items-center justify-center py-10">
+    <form name="loginForm" id="login-form" action="/users/login" method="POST"
+          class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 class="mb-6 text-center text-2xl font-bold text-slate-900">Log in</h1>
 
-<body class="body">
-
-
-<div class="main">
-    <div class="main content">
-        <form name="loginForm" id="login-form" class="input-form" action="users/login" method="POST">
-            <div class="form-container">
-                <div class="form-title">LOG IN</div>
+        <div class="space-y-4">
+            <div>
+                <label for="username" class="mb-1 block text-sm font-medium text-slate-700">Username</label>
+                <input type="text" id="username" name="username" placeholder="Username" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
-            <div class="input-group">
-                <label for="username"></label>
-                <input type="text" id="username" name="username" placeholder="Username">
+            <div>
+                <label for="password" class="mb-1 block text-sm font-medium text-slate-700">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
-            <div class="input-group">
-                <label for="password"></label>
-                <input type="password" id="password" name="password" placeholder="Password" required>
-            </div>
-            <button id="authenticate-button" type="submit">Login</button>
-        </form>
+        </div>
 
-    </div>
-    <a href="Index.hbs">Home Page</a>
+        <button id="authenticate-button" type="submit"
+                class="mt-6 h-10 w-full rounded-md bg-brand font-medium text-white hover:bg-brand-dark">Login</button>
+
+        <p class="mt-4 text-center text-sm text-slate-500">
+            No account? <a href="/register" class="text-brand hover:underline">Register</a>
+        </p>
+    </form>
 </div>
-<div class="footer">
-    <p>FOOTER</p>
-</div>
-
-</body>
-</html>

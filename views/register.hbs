@@ -1,95 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Registration Page</title>
-</head>
+<div class="flex flex-1 items-center justify-center py-10">
+    <form name="registrationForm" id="reg-form" action="/users/register" method="POST"
+          enctype="application/x-www-form-urlencoded"
+          class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 class="mb-6 text-center text-2xl font-bold text-slate-900">Create your account</h1>
 
-<body class="body">
+        <div id="error"></div>
+        <div id="error-box" class="mb-4 hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"></div>
 
-
-<div class="main">
-    <div class="main content">
-        <div id = "error"></div>
-        <div id="error-box" class="error-box" style="display: none;"></div>
-        <form name = "registrationForm" id="reg-form" class="input-form"
-              action="/users/register" method="POST"
-              enctype="application/x-www-form-urlencoded">
-
-            <div class="form-container">
-                <div class="form-title">REGISTRATION FORM</div>
+        <div class="space-y-4">
+            <div>
+                <label for="username" class="mb-1 block text-sm font-medium text-slate-700">Username</label>
+                <input type="text" name="username" id="username" placeholder="Username" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
-
-            <div class="input-group">
-                <label for="username"></label>
-                <input type="text" name="username" id="username" placeholder="Username" required><br>
+            <div>
+                <label for="email" class="mb-1 block text-sm font-medium text-slate-700">Email</label>
+                <input type="email" name="email" id="email" placeholder="Email" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
-
-            <div class="input-group">
-                <label for="email"></label>
-                <input type="email" name="email" id="email" placeholder="Email" required><br>
+            <div>
+                <label for="password" class="mb-1 block text-sm font-medium text-slate-700">Password</label>
+                <input type="password" name="password" id="password" placeholder="Password" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
-
-            <div class="input-group">
-                <label for="password"></label>
-                <input type="text" name="password" id="password" placeholder="Password" required><br>
+            <div>
+                <label for="confirm_password" class="mb-1 block text-sm font-medium text-slate-700">Confirm password</label>
+                <input type="password" name="confirmPassword" id="confirm_password" placeholder="Confirm Password" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
+        </div>
 
-            <div class="input-group">
-                <label for="confirm_password"></label>
-                <input type="text" name="confirmPassword" id="confirm_password" placeholder="Confirm Password" required><br>
-            </div>
+        <div class="mt-4 space-y-2 text-sm text-slate-700">
+            <label class="flex items-center gap-2">
+                <input type="checkbox" id="accept-age" required class="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand">
+                I am 13 years of age or older
+            </label>
+            <label class="flex items-center gap-2">
+                <input type="checkbox" id="accept-tos" required class="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand">
+                <button type="button" class="tos-button text-brand hover:underline">TOS / Privacy rules</button>
+            </label>
+        </div>
 
-            <div class="age-container">
-                <input type="checkbox" id="accept-age" required>
-                <label for="accept-age" class="age-button">I am 13 years of age or older</label>
-            </div>
+        <button type="submit"
+                class="mt-6 h-10 w-full rounded-md bg-brand font-medium text-white hover:bg-brand-dark">Register</button>
 
-            <div class="tos-container">
-                <input type="checkbox" id="accept-tos" required>
-                <label for="accept-tos" class="tos-button">TOS / PRIVACY RULES</label>
-            </div>
-                <button type="submit">REGISTER</button>
-
-            <div id="tos-popup" class="popup">
-                <div class="popup-content">
-                    <span class="close-button">&times;</span>
-                    <h2>Terms of Service and Privacy Rules</h2>
-                    <p>   Rule 1. Santa is Real</p>
-                    <p>Rule 2. Santa is Real</p>
-                    <p>Rule 3. Santa is Real</p>
-                    <p>Rule 4. Santa is Real</p>
-                    <p>Rule 5. Santa is Real</p>
-                    <button id="accept-tos-btn">Santa is real</button>
+        <div id="tos-popup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+            <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+                <div class="flex items-start justify-between">
+                    <h2 class="text-lg font-semibold text-slate-900">Terms of Service and Privacy Rules</h2>
+                    <button type="button" class="close-button text-2xl leading-none text-slate-400 hover:text-slate-700">&times;</button>
                 </div>
+                <ul class="mt-4 space-y-1 text-sm text-slate-600">
+                    <li>Rule 1. Santa is Real</li>
+                    <li>Rule 2. Santa is Real</li>
+                    <li>Rule 3. Santa is Real</li>
+                    <li>Rule 4. Santa is Real</li>
+                    <li>Rule 5. Santa is Real</li>
+                </ul>
+                <button type="button" id="accept-tos-btn"
+                        class="mt-5 h-10 w-full rounded-md bg-brand font-medium text-white hover:bg-brand-dark">Santa is real</button>
             </div>
-
-        </form>
-    </div>
+        </div>
+    </form>
 </div>
 
 <script>
-    document.querySelector('.tos-button').addEventListener('click', function() {
-        document.getElementById('tos-popup').style.display = 'block';
-    });
-
-    document.querySelector('.close-button').addEventListener('click', function() {
-        document.getElementById('tos-popup').style.display = 'none';
-    });
-
-    document.getElementById('accept-tos-btn').addEventListener('click', function() {
-        document.getElementById('accept-tos').checked = true;
-        document.getElementById('tos-popup').style.display = 'none';
-    });
-
-
-    window.addEventListener('click', function(event) {
+    (function () {
         const popup = document.getElementById('tos-popup');
-        if (event.target === popup) {
-            popup.style.display = 'none';
-        }
-    });
+        const show = () => { popup.classList.remove('hidden'); popup.classList.add('flex'); };
+        const hide = () => { popup.classList.add('hidden'); popup.classList.remove('flex'); };
 
+        document.querySelector('.tos-button').addEventListener('click', show);
+        document.querySelector('.close-button').addEventListener('click', hide);
+        document.getElementById('accept-tos-btn').addEventListener('click', function () {
+            document.getElementById('accept-tos').checked = true;
+            hide();
+        });
+        window.addEventListener('click', function (event) {
+            if (event.target === popup) hide();
+        });
+    })();
 </script>
-</body>
-</html>

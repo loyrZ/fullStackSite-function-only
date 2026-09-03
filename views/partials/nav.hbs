@@ -1,21 +1,18 @@
-<nav id="nav-bar" class="nav-bar">
-    <ul>
-        <li id="side-bar-close" class="side-bar-close">
-            <a href="#">&#x2715;</a>
-        </li>
+<nav id="nav-bar" class="mb-6 rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-sm">
+    <ul class="flex items-center gap-2 text-sm font-medium">
         <li>
-            <a href="/" class="brand nav-items">
-                <span class="brand-text"><i class="fas fa-home" style="margin-right:0.2rem"></i>VA</span>/
+            <a href="/" class="flex items-center gap-1 rounded-md px-3 py-2 font-semibold text-brand hover:bg-slate-100">
+                <i class="fas fa-home"></i> VA
             </a>
         </li>
         <li>
-            <a class="nav-items" href="/post">Post</a>
+            <a class="rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900" href="/post">Post</a>
         </li>
-        <li>
+        <li class="ml-auto">
             {{#if this.isLogged}}
                 {{> userdropdown this}}
             {{else}}
-                <a href="/login" id="authenticate-button" class="nav-items">Log in</a>
+                <a href="/login" id="authenticate-button" class="rounded-md bg-brand px-3 py-2 text-white hover:bg-brand-dark">Log in</a>
             {{/if}}
         </li>
     </ul>

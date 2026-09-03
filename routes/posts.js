@@ -66,13 +66,23 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), makeThumbnail
 //         {{>comment this}}
 //     {{/each}}
 router.get('/:id(\\d+)', getRecentPosts, getPostById, getCommentsByPostId, function (req, res, next) {
+    const post = res.locals.currentPost;
     res.render('viewpost', {
-        title: 'View Post Routes/Posts',
-        js: ['viewpost.js'],
+        title: post ? post.title : 'View Post',
         showNav: true,
         showHeader: false,
-        showThumbBottom:true,
-        showComment:true
+        showThumbBottom: true,
+        // Props consumed by the React islands in viewpost.hbs
+        likeProps: {
+            postId: post.id,
+            count: Number(post.likes) || 0,
+            liked: Boolean(post.initiallyLiked),
+        },
+        commentProps: {
+            postId: post.id,
+            loggedIn: Boolean(req.session.user),
+            comments: res.locals.comments || [],
+        },
     });
 });
 

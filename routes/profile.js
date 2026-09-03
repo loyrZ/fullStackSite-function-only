@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const path = require('path');
 const multer = require('multer');
 const { isLoggedIn, isMyProfile} = require("../middleware/auth");
 const db = require("../conf/database");
@@ -11,9 +12,10 @@ const storage = multer.diskStorage({
         cb(null, 'public/images/profile');  // Destination folder for uploaded images
     },
     filename: function (req, file, cb) {
-        const fileExt = file.mimetype.split("/")[1];  // Extract file extension
-        const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1E9)}`;  // Create a unique filename
-        cb(null, `profile-${req.user.userId}${path.extname(file.originalname)}`);
+        const userId = req.session.user.userId;  // Logged-in user (isLoggedIn runs before the uploader)
+        const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1E9)}`;  // Avoid overwriting on re-upload
+        const fileExt = path.extname(file.originalname) || `.${file.mimetype.split("/")[1]}`;
+        cb(null, `profile-${userId}-${uniqueSuffix}${fileExt}`);
     }
 });
 

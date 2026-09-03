@@ -1,10 +1,12 @@
-<a href="/posts/{{id}}" class="card-link">
-    <div id="post-{{id}}" class="card">
-        <h2> {{id}}</h2>
-        <h3 class="card-title">{{title}}</h3>
-        <img class="card-image" src="/{{thumbnail}}" alt="Image not found!">
-        <!-- Display ID and title as text -->
-        <p>Post ID: {{id}}</p>
-        <p>Post Title: {{title}}</p>
+<a href="/posts/{{id}}" class="group block">
+    <div id="post-{{id}}"
+         class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="aspect-video overflow-hidden bg-slate-100">
+            <img class="h-full w-full object-cover transition group-hover:scale-105" src="/{{thumbnail}}" alt="{{title}}">
+        </div>
+        <div class="p-4">
+            <h3 class="line-clamp-2 font-semibold text-slate-900">{{title}}</h3>
+            <p class="mt-1 text-xs text-slate-500">Post #{{id}}{{#if username}} &middot; {{username}}{{/if}}</p>
+        </div>
     </div>
 </a>

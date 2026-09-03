@@ -38,6 +38,11 @@ app.engine(
                 dateStyle:"full",
                 timeStyle:"full",
             })
+        },
+        // Serialize a value to JSON so it can be handed to a React island via a
+        // data-* attribute, e.g. <div data-island="LikeButton" data-props="{{json this}}">
+        json: function(value){
+            return JSON.stringify(value === undefined ? null : value);
         }
     }, //adding new helpers to handlebars for extra functionality
   })
@@ -69,11 +74,6 @@ app.use(session({
     }
     }))
 app.use(flash());
-app.use(logger("dev"));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser("key"));
-app.use(favicon(__dirname + '/public/favicon2.ico'));
 
 app.use(function (req, res, next) {
     if(req.session.user){

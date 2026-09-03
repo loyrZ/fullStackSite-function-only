@@ -1,9 +1,9 @@
-<div class = "dropdown-menu-nobs">
-    <button class = "button-dropdown nav-items"> Hi, {{user.username}}</button>
-    <div class = "dropdown-menu-items">
-        <a class="nav-items" href="/users/profile/{{user.userID}}">Profile</a>
-        <form action = "/users/logout" method = "post">
-            <button class="nav-items" type="submit">Log out</button>
+<div class="relative group inline-block text-left">
+    <button class="rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Hi, {{user.username}} ▾</button>
+    <div class="invisible absolute right-0 z-10 mt-1 w-44 rounded-md border border-slate-200 bg-white py-1 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100">
+        <a class="block px-4 py-2 text-slate-700 hover:bg-slate-100" href="/users/{{user.userId}}">Profile</a>
+        <form action="/users/logout" method="post">
+            <button class="block w-full px-4 py-2 text-left text-slate-700 hover:bg-slate-100" type="submit">Log out</button>
         </form>
     </div>
 </div>

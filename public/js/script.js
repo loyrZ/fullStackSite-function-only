@@ -3,6 +3,11 @@ document.addEventListener("DOMContentLoaded", function() {
     var usernameInput = document.getElementById("username");
     var errorMessage = document.getElementById("error-box");
 
+    // This script only applies to the registration page.
+    if (!registrationForm || !errorMessage) {
+        return;
+    }
+
     function showError(message) {
         errorMessage.textContent = message;
         errorMessage.style.display = "block";

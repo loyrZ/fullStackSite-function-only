@@ -1,7 +1,11 @@
-{{#each comments}}
-    <div id="message-{{id}}" class="comment">
-        <strong class="comment-author">{{username}}</strong>
-        <span class="comment-date">{{created_at}}</span>
-        <div class="comment-text">{{text}}</div>
-    </div>
-{{/each}}
+<div class="space-y-3">
+    {{#each comments}}
+        <div id="message-{{id}}" class="rounded-lg border border-slate-200 bg-white p-4">
+            <div class="flex items-baseline gap-2">
+                <strong class="font-semibold text-slate-900">{{username}}</strong>
+                <span class="text-xs text-slate-500">{{created_at}}</span>
+            </div>
+            <div class="mt-1 text-sm leading-relaxed text-slate-700">{{text}}</div>
+        </div>
+    {{/each}}
+</div>

@@ -1,15 +1,14 @@
-<div class="header">
-    <h1>{{title}}</h1>
+<header class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+    <h1 class="text-xl font-bold text-slate-900">{{title}}</h1>
 
-    <nav class="nav">
-        <ul>
-                <li>
-                    <a href="/login" class="nav-items">LOGIN</a>
-                </li>
-                <li>
-                    <a href="/register" class="nav-items">REGISTER</a>
-                </li>
+    <nav>
+        <ul class="flex items-center gap-1 text-sm font-medium">
+            <li>
+                <a href="/login" class="rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">LOGIN</a>
+            </li>
+            <li>
+                <a href="/register" class="rounded-md bg-brand px-3 py-2 text-white hover:bg-brand-dark">REGISTER</a>
+            </li>
         </ul>
     </nav>
-</div>
-
+</header>

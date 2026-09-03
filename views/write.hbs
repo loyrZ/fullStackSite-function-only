@@ -1,42 +1,29 @@
-<div class="main-document">
-    <div class="content-document">
-        <form action="/thoughts" method="POST" class="input-form" id="thought-form">
-            <div class="form-container">
-                <h2 class="form-title">Create a Thought</h2>
+<div class="mx-auto w-full max-w-2xl py-8">
+    <form action="/thoughts" method="POST" id="thought-form"
+          class="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 class="mb-6 text-2xl font-bold text-slate-900">Create a thought</h1>
+
+        <div class="space-y-5">
+            <div>
+                <label for="title" class="mb-1 block text-sm font-medium text-slate-700">Title</label>
+                <input type="text" id="title" name="title" placeholder="Enter a title" required
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
 
-            <div class="form-group">
-                <label for="title" class="form-label">Title:</label>
-                <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        placeholder="Enter a title"
-                        required
-                >
+            <div>
+                <label for="description" class="mb-1 block text-sm font-medium text-slate-700">Short description (optional)</label>
+                <textarea id="description" name="description" placeholder="Write a brief summary..." rows="2"
+                          class="w-full rounded-md border border-slate-300 p-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30"></textarea>
             </div>
 
-            <div class="form-group">
-                <label for="description" class="form-label">Short Description (optional):</label>
-                <textarea
-                        id="description"
-                        name="description"
-                        placeholder="Write a brief summary..."
-                ></textarea>
+            <div>
+                <label for="textpost" class="mb-1 block text-sm font-medium text-slate-700">Full post</label>
+                <textarea id="textpost" name="textpost" placeholder="Write your full thought here..." rows="8" required
+                          class="w-full rounded-md border border-slate-300 p-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30"></textarea>
             </div>
+        </div>
 
-            <div class="form-group">
-                <label for="textpost" class="form-label">Full Post:</label>
-                <textarea
-                        id="textpost"
-                        name="textpost"
-                        placeholder="Write your full thought here..."
-                        rows="8"
-                        required
-                ></textarea>
-            </div>
-
-            <button type="submit" class="submit-button">Publish</button>
-        </form>
-    </div>
+        <button type="submit"
+                class="mt-6 h-10 rounded-md bg-brand px-6 font-medium text-white hover:bg-brand-dark">Publish</button>
+    </form>
 </div>

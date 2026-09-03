@@ -1,14 +1,18 @@
-<div class="search-section">
-    <div class="search-box">
-        <form action="/index" method="get" style="display:inline;">
-            <button name="homebutton" class="home-button">
+<div class="mb-6">
+    <div class="flex items-center gap-2">
+        <form action="/index" method="get">
+            <button name="homebutton" aria-label="Home"
+                    class="flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-100">
                 <i class="fas fa-home"></i>
             </button>
         </form>
-        <form class="search-bar" action="/posts/search" method="get">
-            <input id="search-text" placeholder="Search..." class="search-text" name="searchTerm" type="text" value="{{searchTerm}}" />
-            <button name="searchbutton" class="search-button fas fa-search"></button>
+        <form class="flex flex-1 items-center gap-2" action="/posts/search" method="get">
+            <input id="search-text" placeholder="Search..." name="searchTerm" type="text" value="{{searchTerm}}"
+                   class="h-10 flex-1 rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30" />
+            <button name="searchbutton" aria-label="Search"
+                    class="flex h-10 w-10 items-center justify-center rounded-md bg-brand text-white hover:bg-brand-dark">
+                <i class="fas fa-search"></i>
+            </button>
         </form>
-
     </div>
 </div>

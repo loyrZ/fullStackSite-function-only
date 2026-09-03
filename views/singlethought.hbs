@@ -1,17 +1,15 @@
-<div class="thought-page">
-    <h1>{{thought.title}}</h1>
+<article class="mx-auto w-full max-w-2xl py-8">
+    <a href="/thoughts" class="text-sm text-brand hover:underline">&larr; Back to all thoughts</a>
+
+    <h1 class="mt-4 text-3xl font-bold text-slate-900">{{thought.title}}</h1>
 
     {{#if thought.description}}
-        <p class="description"><strong>{{thought.description}}</strong></p>
+        <p class="mt-2 text-lg font-medium text-slate-600">{{thought.description}}</p>
     {{/if}}
 
-    <div class="content">
-        <p>{{thought.textpost}}</p>
-    </div>
+    <div class="mt-6 whitespace-pre-line leading-relaxed text-slate-800">{{thought.textpost}}</div>
 
-    <footer>
-        <small>Posted by {{thought.username}} on {{thought.created_at}}</small>
+    <footer class="mt-8 border-t border-slate-200 pt-4 text-sm text-slate-500">
+        Posted by {{thought.username}} on {{thought.created_at}}
     </footer>
-
-    <a href="/thoughts">← Back to all thoughts</a>
-</div>
+</article>

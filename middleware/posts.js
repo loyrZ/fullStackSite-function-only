@@ -67,10 +67,26 @@ module.exports = {
             const post = rows[0];
             if (!post) {
                 req.flash("error", "This post does not exist");
-            } else {
-                res.locals.currentPost = post;
-                next();
+                return req.session.save((err) => {
+                    if (err) return next(err);
+                    return res.redirect('/');
+                });
             }
+
+            // Flag whether the logged-in user has already liked this post,
+            // so the LikeButton island can render in the correct state.
+            if (req.session.user) {
+                const [likeRows] = await db.execute(
+                    `SELECT 1 FROM likes WHERE fk_post_id = ? AND fk_user_id = ? LIMIT 1;`,
+                    [postId, req.session.user.userId]
+                );
+                post.initiallyLiked = likeRows.length > 0;
+            } else {
+                post.initiallyLiked = false;
+            }
+
+            res.locals.currentPost = post;
+            next();
         } catch (err) {
             next(err);
         }

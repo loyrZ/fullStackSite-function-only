@@ -1,14 +1,19 @@
 {{!-- views/partials/thoughts.hbs --}}
-{{#if thoughts.length}}
-    <ul class="thought-items">
-        {{#each thoughts}}
-            <li class="thought-card">
-                <h3><a href="/thoughts/{{id}}">{{title}}</a></h3>
-                {{#if description}}<p>{{description}}</p>{{/if}}
-                <small>by {{username}} — {{created_at}}</small>
-            </li>
-        {{/each}}
-    </ul>
-{{else}}
-    <p>No thoughts yet. <a href="/thoughts/new">Write the first one!</a></p>
-{{/if}}
+<section class="py-6">
+    <h2 class="mb-4 text-lg font-semibold text-slate-900">Thoughts</h2>
+    {{#if thoughts.length}}
+        <ul class="grid gap-4 sm:grid-cols-2">
+            {{#each thoughts}}
+                <li class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+                    <h3 class="font-semibold text-slate-900">
+                        <a href="/thoughts/{{id}}" class="hover:text-brand">{{title}}</a>
+                    </h3>
+                    {{#if description}}<p class="mt-1 text-sm text-slate-600">{{description}}</p>{{/if}}
+                    <small class="mt-2 block text-xs text-slate-400">by {{username}} — {{created_at}}</small>
+                </li>
+            {{/each}}
+        </ul>
+    {{else}}
+        <p class="text-sm text-slate-600">No thoughts yet. <a href="/thoughts/new" class="text-brand hover:underline">Write the first one!</a></p>
+    {{/if}}
+</section>

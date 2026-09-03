@@ -1,47 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Post video Page</title>
-</head>
+<div class="mx-auto w-full max-w-2xl py-8">
+    <form action="/posts/create" method="POST" id="post-image" enctype="multipart/form-data"
+          class="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 class="mb-6 text-2xl font-bold text-slate-900">Post a video</h1>
 
-<body class="body">
-
-<div class="main">
-    <div class="main content">
-        <form action="/posts/create" method="POST" class="input-form2"
-              id="post-image" enctype="multipart/form-data">
-
-            <div class="form-container">
-                <div class="form-title">POST VIDEO</div>
+        <div class="space-y-5">
+            <div>
+                <label for="title" class="mb-1 block text-sm font-medium text-slate-700">Title</label>
+                <input type="text" id="title" name="title" placeholder="Title"
+                       class="h-10 w-full rounded-md border border-slate-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30">
             </div>
 
-            <label for="title" class="form-label">Title:</label>
-            <input type="text" id="title" name="title" placeholder="title"><br>
-
-            <label for="description" class="form-label">Description :</label>
-            <textarea id="description" name="description" placeholder="description" required></textarea><br>
-
-            <label for="textpost" class="form-label">Write Post :</label>
-            <textarea id="textpost" name="textpost" placeholder="textpost" required></textarea><br>
-
-            <label for="videoFile" class="form-label">Upload Video:</label>
-            <input type="file" id="videoFile" name="videoUpload"  accept="video/*"><br>
-
-
-            <div class="policy-container">
-                <input type="checkbox" class="the-box" id="UserPolicy" required>
-                <label for="UserPolicy" class="form-label-box">Check to accept policy for uploading videos</label><br>
+            <div>
+                <label for="description" class="mb-1 block text-sm font-medium text-slate-700">Description</label>
+                <textarea id="description" name="description" placeholder="Description" required rows="3"
+                          class="w-full rounded-md border border-slate-300 p-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30"></textarea>
             </div>
 
-            <button type="submit" class="upload-button">upload</button>
+            <div>
+                <label for="textpost" class="mb-1 block text-sm font-medium text-slate-700">Write post</label>
+                <textarea id="textpost" name="textpost" placeholder="Write your post" required rows="5"
+                          class="w-full rounded-md border border-slate-300 p-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30"></textarea>
+            </div>
 
-        </form>
-    </div>
+            <div>
+                <label for="videoFile" class="mb-1 block text-sm font-medium text-slate-700">Upload video</label>
+                <input type="file" id="videoFile" name="videoUpload" accept="video/*"
+                       class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-brand file:px-4 file:py-2 file:text-white hover:file:bg-brand-dark">
+            </div>
+
+            <label class="flex items-center gap-2 text-sm text-slate-700">
+                <input type="checkbox" id="UserPolicy" required class="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand">
+                Check to accept the policy for uploading videos
+            </label>
+        </div>
+
+        <button type="submit"
+                class="mt-6 h-10 rounded-md bg-brand px-6 font-medium text-white hover:bg-brand-dark">Upload</button>
+    </form>
 </div>
-
-
-
-
-</body>
-</html>
